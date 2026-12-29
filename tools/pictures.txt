@@ -1,0 +1,19 @@
+# The pictures in docs: normalwright --script tools/pictures.txt
+size 1360x900
+do example
+wait
+press ship/hull
+wait
+press Picture: Map
+drag 640 760 590 640
+wait
+shot docs/window.png
+size 1240x800
+press houses/bricks
+press Picture: Evidence
+press Surface: Ball
+wait
+shot docs/evidence.png
+press Correct…
+wait
+shot docs/copies.png

@@ -1,0 +1,28 @@
+[package]
+name = "normalwright-engine"
+description = "Reads normal maps, says which convention they follow and what is wrong with them, and writes corrected copies"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+base64 = "0.23.1"
+crc32fast = "1"
+globset = "0.4.22"
+image = { version = "0.25.10", default-features = false, features = ["bmp", "jpeg", "tiff", "webp"] }
+png = "0.18"
+rayon = "1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip", "preserve_order"] }
+walkdir = "3.1.1"
+
+[dev-dependencies]
+normalwright-sample = { path = "../sample" }
+image = { version = "0.25.10", default-features = false, features = ["bmp", "jpeg", "png", "tga", "tiff", "webp"] }
+tempfile = "3.27.0"
+
+[lints]
+workspace = true

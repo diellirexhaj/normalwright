@@ -1,0 +1,17 @@
+[package]
+name = "normalwright-sample"
+description = "Made-up surfaces and their exact normal maps, for the tests, the example and the pictures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+png = "0.18"
+serde_json = "1"
+
+[lints]
+workspace = true
