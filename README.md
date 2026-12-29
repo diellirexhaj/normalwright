@@ -34,7 +34,9 @@ It reads PNG and TIFF with 8 or 16 bits, JPG, TGA, BMP and WebP, and the picture
 
 ## Get it
 
-Build it with [Rust](https://rustup.rs) 1.95 or newer:
+**Windows:** download [normalwright-windows-x64.zip](https://github.com/diellirexhaj/normalwright/releases/latest/download/normalwright-windows-x64.zip), unpack it and start `normalwright.exe`. Nothing gets installed. `nwright.exe` for the terminal is in it too. The files are not signed, so Windows may show "Windows protected your PC". Choose *More info*, then *Run anyway*.
+
+**Or build it** with [Rust](https://rustup.rs) 1.95 or newer:
 
 ```
 git clone https://github.com/diellirexhaj/normalwright
