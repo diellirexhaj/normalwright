@@ -84,6 +84,27 @@ fn github_gets_notes_for_files() {
     assert!(text.contains("::error file=game/houses/bricks_nor_dx.png,title=wrong-convention::"), "{text}");
 }
 
+/// The same folder can have two names. On macOS the folder for temporary files always has.
+#[test]
+fn github_finds_files_through_a_link() {
+    let dir = harbour();
+    let (real, link) = (dir.path().join("game"), dir.path().join("link"));
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&real, &link).unwrap();
+    #[cfg(windows)]
+    assert!(Command::new("cmd").args(["/c", "mklink", "/J"]).arg(&link).arg(&real).output().unwrap().status.success());
+    for (from, workspace) in [(&real, &link), (&link, &real)] {
+        let out = Command::new(env!("CARGO_BIN_EXE_nwright"))
+            .args(["check", "houses", "--github"])
+            .current_dir(from)
+            .env("GITHUB_WORKSPACE", workspace)
+            .output()
+            .unwrap();
+        let text = said(&out);
+        assert!(text.contains("error file=houses/bricks_nor_dx.png,title=wrong-convention"), "{text}");
+    }
+}
+
 #[test]
 fn fix_shows_and_then_writes() {
     let dir = harbour();

@@ -112,7 +112,17 @@ fn escaped(s: &str, field: bool) -> String {
 
 pub fn github(out: &mut impl Write, s: &Seen) -> Result<()> {
     let base = std::env::var_os("GITHUB_WORKSPACE").map(PathBuf::from).unwrap_or_else(|| s.root.clone());
-    let path = |c: &Checked| escaped(&find::shown(c.map.source.file(), &find::plain(&base)), true);
+    let (base, real) = (find::plain(&base), base.canonicalize().ok());
+    let path = |c: &Checked| {
+        let file = c.map.source.file();
+        // The same folder can have two names, one of them a link: on macOS /var is /private/var.
+        let linked = || {
+            let there = file.parent()?.canonicalize().ok()?.join(file.file_name()?);
+            Some(there.strip_prefix(real.as_ref()?).ok()?.to_path_buf())
+        };
+        let inside = if file.starts_with(&base) { None } else { linked() };
+        escaped(&find::shown(inside.as_deref().unwrap_or(file), &base), true)
+    };
     for c in &s.maps {
         if let Err(e) = &c.report {
             writeln!(out, "::error file={},title=unreadable::{}", path(c), escaped(&format!("{}: {e}", c.map.path), false))?;

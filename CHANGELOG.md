@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- `nwright check --github` names the right files when the folder is reached through a link, as on macOS
+
 ## 0.1.0
 
 First version.
